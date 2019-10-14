@@ -1,3 +1,5 @@
+Tries to find a non-existing entry in the Map f size `N` (using the missing key `N/2`).
+
 ![Chart](https://fshade.org/images/lookup_nonexisting.svg)
 
 ``` ini
