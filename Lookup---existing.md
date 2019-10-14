@@ -1,3 +1,5 @@
+Tries to find an existing entry in the Map of size `N` (using the key `N/2`).
+
 ![Chart](https://fshade.org/images/lookup_existing.svg)
 
 
