@@ -7,3 +7,5 @@
 [Add](https://github.com/krauthaufen/ImmutableHashCollections/wiki/Add)
 
 [Remove](https://github.com/krauthaufen/ImmutableHashCollections/wiki/Remove)
+
+[Update](https://github.com/krauthaufen/ImmutableHashCollections/wiki/Update)
