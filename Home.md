@@ -10,4 +10,6 @@
 
 [Update](https://github.com/krauthaufen/ImmutableHashCollections/wiki/Update)
 
-[OfList](https://github.com/krauthaufen/ImmutableHashCollections/wiki/OfList)
+[OfArray](https://github.com/krauthaufen/ImmutableHashCollections/wiki/OfArray)
+
+[ToArray](https://github.com/krauthaufen/ImmutableHashCollections/wiki/ToArray)
