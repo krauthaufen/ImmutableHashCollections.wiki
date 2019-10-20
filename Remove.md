@@ -1,93 +1,107 @@
-add an existing element (N/2) from the Map of size N.
+removes all existing keys from a random Map of size `N`.
+Note that the table contains the overall times for removing all keys, but the plot shows the average time per element.
 
-![Chart](https://fshade.org/images/remove.svg)
-
+![Chart](https://fshade.org/images/hashcollections/remove.png)
 ``` ini
 
-BenchmarkDotNet=v0.11.5, OS=ubuntu 14.04
-Intel Xeon CPU E5-2620 0 2.00GHz, 2 CPU, 4 logical and 12 physical cores
-.NET Core SDK=2.2.300
-  [Host]     : .NET Core 2.1.11 (CoreCLR 4.6.27617.04, CoreFX 4.6.27617.02), 64bit RyuJIT DEBUG
-  Job-UZHSGM : .NET Core 2.1.11 (CoreCLR 4.6.27617.04, CoreFX 4.6.27617.02), 64bit RyuJIT
+BenchmarkDotNet=v0.11.5, OS=Windows 10.0.17763.805 (1809/October2018Update/Redstone5)
+AMD Ryzen Threadripper 2950X, 1 CPU, 32 logical and 16 physical cores
+.NET Core SDK=3.0.100
+  [Host]     : .NET Core 2.1.13 (CoreCLR 4.6.28008.01, CoreFX 4.6.28008.01), 64bit RyuJIT DEBUG
+  Job-PHBEOK : .NET Core 2.1.13 (CoreCLR 4.6.28008.01, CoreFX 4.6.28008.01), 64bit RyuJIT
 
 MaxIterationCount=100  
 
 ```
-|                     Method |     N |        Mean |      Error |     StdDev |  Gen 0 | Gen 1 | Gen 2 | Allocated |
-|--------------------------- |------ |------------:|-----------:|-----------:|-------:|------:|------:|----------:|
-|      **HashMapOkasaki_remove** |     **0** |    **39.00 ns** |  **0.5713 ns** |  **0.5344 ns** | **0.0038** |     **-** |     **-** |      **24 B** |
-|           FSharpMap_remove |     0 |    29.74 ns |  0.5865 ns |  0.5486 ns | 0.0063 |     - |     - |      40 B |
-|             FSharpX_remove |     0 |    71.44 ns |  0.5573 ns |  0.5213 ns | 0.0075 |     - |     - |      48 B |
-| ImmutableDictionary_remove |     0 |    61.20 ns |  0.6215 ns |  0.5510 ns |      - |     - |     - |         - |
-|      **HashMapOkasaki_remove** |    **10** |   **151.03 ns** |  **2.2282 ns** |  **2.0842 ns** | **0.0226** |     **-** |     **-** |     **144 B** |
-|           FSharpMap_remove |    10 |   265.76 ns |  3.0128 ns |  2.8182 ns | 0.0291 |     - |     - |     184 B |
-|             FSharpX_remove |    10 |   735.85 ns | 12.4285 ns | 11.6257 ns | 0.0973 |     - |     - |     616 B |
-| ImmutableDictionary_remove |    10 |   538.75 ns |  5.5952 ns |  4.3684 ns | 0.0324 |     - |     - |     208 B |
-|      **HashMapOkasaki_remove** |    **20** |   **183.73 ns** |  **1.2610 ns** |  **1.1795 ns** | **0.0291** |     **-** |     **-** |     **184 B** |
-|           FSharpMap_remove |    20 |   295.22 ns |  4.0535 ns |  3.3849 ns | 0.0339 |     - |     - |     216 B |
-|             FSharpX_remove |    20 |   725.20 ns |  9.1996 ns |  8.1552 ns | 0.0973 |     - |     - |     616 B |
-| ImmutableDictionary_remove |    20 |   662.01 ns | 10.4613 ns |  8.7356 ns | 0.0410 |     - |     - |     264 B |
-|      **HashMapOkasaki_remove** |    **30** |   **182.80 ns** |  **2.9211 ns** |  **2.7324 ns** | **0.0291** |     **-** |     **-** |     **184 B** |
-|           FSharpMap_remove |    30 |   398.00 ns |  4.8137 ns |  4.5027 ns | 0.0367 |     - |     - |     232 B |
-|             FSharpX_remove |    30 |   741.68 ns |  8.6663 ns |  8.1064 ns | 0.0973 |     - |     - |     616 B |
-| ImmutableDictionary_remove |    30 |   653.10 ns | 12.2933 ns | 11.4991 ns | 0.0410 |     - |     - |     264 B |
-|      **HashMapOkasaki_remove** |    **40** |   **218.30 ns** |  **4.0115 ns** |  **3.3498 ns** | **0.0355** |     **-** |     **-** |     **224 B** |
-|           FSharpMap_remove |    40 |   369.93 ns |  3.1027 ns |  2.7505 ns | 0.0467 |     - |     - |     296 B |
-|             FSharpX_remove |    40 |   726.92 ns |  8.2317 ns |  7.2972 ns | 0.0973 |     - |     - |     616 B |
-| ImmutableDictionary_remove |    40 |   778.01 ns |  6.9094 ns |  6.4630 ns | 0.0505 |     - |     - |     320 B |
-|      **HashMapOkasaki_remove** |    **50** |   **211.58 ns** |  **2.6402 ns** |  **2.4697 ns** | **0.0355** |     **-** |     **-** |     **224 B** |
-|           FSharpMap_remove |    50 |   485.62 ns |  5.8063 ns |  5.4312 ns | 0.0439 |     - |     - |     280 B |
-|             FSharpX_remove |    50 |   724.17 ns |  4.2420 ns |  3.3119 ns | 0.0973 |     - |     - |     616 B |
-| ImmutableDictionary_remove |    50 |   790.29 ns | 15.4844 ns | 12.0892 ns | 0.0505 |     - |     - |     320 B |
-|      **HashMapOkasaki_remove** |   **100** |   **248.26 ns** |  **4.6016 ns** |  **4.3044 ns** | **0.0415** |     **-** |     **-** |     **264 B** |
-|           FSharpMap_remove |   100 |   585.76 ns |  3.1364 ns |  2.7803 ns | 0.0563 |     - |     - |     360 B |
-|             FSharpX_remove |   100 |   847.11 ns | 12.7777 ns | 11.3271 ns | 0.1078 |     - |     - |     680 B |
-| ImmutableDictionary_remove |   100 |   917.55 ns | 10.3858 ns |  9.7149 ns | 0.0591 |     - |     - |     376 B |
-|      **HashMapOkasaki_remove** |   **200** |   **276.09 ns** |  **2.1964 ns** |  **2.0546 ns** | **0.0482** |     **-** |     **-** |     **304 B** |
-|           FSharpMap_remove |   200 |   652.19 ns |  6.5807 ns |  5.8336 ns | 0.0696 |     - |     - |     440 B |
-|             FSharpX_remove |   200 |   883.20 ns |  9.1203 ns |  7.6159 ns | 0.1278 |     - |     - |     808 B |
-| ImmutableDictionary_remove |   200 | 1,035.43 ns | 10.2332 ns |  9.0715 ns | 0.0668 |     - |     - |     432 B |
-|      **HashMapOkasaki_remove** |   **300** |   **305.12 ns** |  **2.1828 ns** |  **2.0418 ns** | **0.0544** |     **-** |     **-** |     **344 B** |
-|           FSharpMap_remove |   300 |   688.32 ns |  7.7827 ns |  7.2800 ns | 0.0639 |     - |     - |     408 B |
-|             FSharpX_remove |   300 | 1,062.16 ns |  9.0879 ns |  8.0562 ns | 0.1507 |     - |     - |     960 B |
-| ImmutableDictionary_remove |   300 | 1,031.45 ns | 11.2298 ns |  9.9549 ns | 0.0668 |     - |     - |     432 B |
-|      **HashMapOkasaki_remove** |   **400** |   **310.75 ns** |  **4.1401 ns** |  **3.6701 ns** | **0.0544** |     **-** |     **-** |     **344 B** |
-|           FSharpMap_remove |   400 |   725.42 ns | 13.1380 ns | 12.2893 ns | 0.0820 |     - |     - |     520 B |
-|             FSharpX_remove |   400 | 1,030.21 ns | 11.0013 ns |  9.1866 ns | 0.1507 |     - |     - |     960 B |
-| ImmutableDictionary_remove |   400 | 1,151.81 ns |  8.3696 ns |  7.8289 ns | 0.0763 |     - |     - |     488 B |
-|      **HashMapOkasaki_remove** |   **500** |   **306.78 ns** |  **3.4211 ns** |  **3.0327 ns** | **0.0544** |     **-** |     **-** |     **344 B** |
-|           FSharpMap_remove |   500 |   784.49 ns |  9.8184 ns |  8.7038 ns | 0.0715 |     - |     - |     456 B |
-|             FSharpX_remove |   500 | 1,120.56 ns | 22.2654 ns | 21.8676 ns | 0.1507 |     - |     - |     960 B |
-| ImmutableDictionary_remove |   500 | 1,149.45 ns | 10.6092 ns |  8.8592 ns | 0.0763 |     - |     - |     488 B |
-|      **HashMapOkasaki_remove** |  **1000** |   **342.74 ns** |  **6.5589 ns** |  **6.1352 ns** | **0.0606** |     **-** |     **-** |     **384 B** |
-|           FSharpMap_remove |  1000 |   842.86 ns |  6.8762 ns |  6.0956 ns | 0.0849 |     - |     - |     536 B |
-|             FSharpX_remove |  1000 | 1,027.60 ns |  5.7718 ns |  5.3990 ns | 0.1507 |     - |     - |     960 B |
-| ImmutableDictionary_remove |  1000 | 1,256.35 ns | 15.2613 ns | 14.2754 ns | 0.0858 |     - |     - |     544 B |
-|      **HashMapOkasaki_remove** |  **2000** |   **374.46 ns** |  **5.5229 ns** |  **5.1661 ns** | **0.0672** |     **-** |     **-** |     **424 B** |
-|           FSharpMap_remove |  2000 |   928.94 ns | 11.8484 ns | 11.0830 ns | 0.0973 |     - |     - |     616 B |
-|             FSharpX_remove |  2000 | 1,088.55 ns | 12.3778 ns | 10.3360 ns | 0.1507 |     - |     - |     960 B |
-| ImmutableDictionary_remove |  2000 | 1,403.40 ns | 18.1186 ns | 16.0617 ns | 0.0935 |     - |     - |     600 B |
-|      **HashMapOkasaki_remove** |  **3000** |   **404.51 ns** |  **5.0083 ns** |  **4.6848 ns** | **0.0734** |     **-** |     **-** |     **464 B** |
-|           FSharpMap_remove |  3000 | 1,055.18 ns | 13.8421 ns | 12.2707 ns | 0.0992 |     - |     - |     632 B |
-|             FSharpX_remove |  3000 | 1,126.17 ns | 26.6825 ns | 27.4009 ns | 0.1621 |     - |     - |    1024 B |
-| ImmutableDictionary_remove |  3000 | 1,552.51 ns | 30.2925 ns | 34.8849 ns | 0.1030 |     - |     - |     656 B |
-|      **HashMapOkasaki_remove** |  **4000** |   **399.56 ns** |  **5.2950 ns** |  **4.9530 ns** | **0.0734** |     **-** |     **-** |     **464 B** |
-|           FSharpMap_remove |  4000 | 1,025.72 ns | 13.0416 ns | 12.1991 ns | 0.1087 |     - |     - |     696 B |
-|             FSharpX_remove |  4000 | 1,080.52 ns | 10.3954 ns |  9.2152 ns | 0.1621 |     - |     - |    1024 B |
-| ImmutableDictionary_remove |  4000 | 1,520.07 ns | 15.0563 ns | 14.0836 ns | 0.1030 |     - |     - |     656 B |
-|      **HashMapOkasaki_remove** |  **5000** |   **459.67 ns** |  **6.4275 ns** |  **5.6978 ns** | **0.0796** |     **-** |     **-** |     **504 B** |
-|           FSharpMap_remove |  5000 | 1,057.26 ns | 12.2145 ns | 10.8279 ns | 0.0992 |     - |     - |     632 B |
-|             FSharpX_remove |  5000 | 1,151.46 ns | 22.3134 ns | 23.8751 ns | 0.1717 |     - |     - |    1088 B |
-| ImmutableDictionary_remove |  5000 | 1,540.39 ns | 29.8659 ns | 33.1959 ns | 0.1030 |     - |     - |     656 B |
-|      **HashMapOkasaki_remove** | **10000** |   **505.64 ns** |  **8.4329 ns** |  **7.4755 ns** | **0.0858** |     **-** |     **-** |     **544 B** |
-|           FSharpMap_remove | 10000 | 1,158.26 ns | 22.4603 ns | 24.0323 ns | 0.1125 |     - |     - |     712 B |
-|             FSharpX_remove | 10000 | 1,382.48 ns | 12.8557 ns | 10.7351 ns | 0.2060 |     - |     - |    1304 B |
-| ImmutableDictionary_remove | 10000 | 1,676.71 ns | 18.7976 ns | 17.5833 ns | 0.1125 |     - |     - |     712 B |
-|      **HashMapOkasaki_remove** | **20000** |   **547.24 ns** |  **4.0626 ns** |  **3.6014 ns** | **0.0925** |     **-** |     **-** |     **584 B** |
-|           FSharpMap_remove | 20000 | 1,221.17 ns | 12.9526 ns | 12.1159 ns | 0.1240 |     - |     - |     792 B |
-|             FSharpX_remove | 20000 | 1,397.56 ns | 19.5767 ns | 18.3121 ns | 0.2060 |     - |     - |    1304 B |
-| ImmutableDictionary_remove | 20000 | 1,835.77 ns | 16.8354 ns | 15.7479 ns | 0.1202 |     - |     - |     768 B |
-|      **HashMapOkasaki_remove** | **30000** |   **542.38 ns** |  **2.8457 ns** |  **2.6618 ns** | **0.0925** |     **-** |     **-** |     **584 B** |
-|           FSharpMap_remove | 30000 | 1,341.69 ns | 18.8811 ns | 16.7376 ns | 0.1278 |     - |     - |     808 B |
-|             FSharpX_remove | 30000 | 1,456.28 ns | 23.5531 ns | 22.0316 ns | 0.2060 |     - |     - |    1304 B |
-| ImmutableDictionary_remove | 30000 | 1,964.19 ns | 11.0663 ns | 10.3514 ns | 0.1297 |     - |     - |     824 B |
+|                     Method |     N |            Mean |           Error |          StdDev |          Median |      Gen 0 |     Gen 1 |   Gen 2 |  Allocated |
+|--------------------------- |------ |----------------:|----------------:|----------------:|----------------:|-----------:|----------:|--------:|-----------:|
+|      **HashMapOkasaki_remove** |    **10** |        **681.6 ns** |        **15.77 ns** |        **46.26 ns** |        **683.8 ns** |     **0.7114** |         **-** |       **-** |      **560 B** |
+|             ImTools_remove |    10 |        730.7 ns |        16.31 ns |        47.33 ns |        729.2 ns |     1.7080 |         - |       - |     1344 B |
+|           FSharpMap_remove |    10 |        919.7 ns |        18.31 ns |        50.73 ns |        915.7 ns |     1.2102 |         - |       - |      952 B |
+|             FSharpX_remove |    10 |      4,401.2 ns |       122.62 ns |       361.54 ns |      4,381.8 ns |     5.9738 |         - |       - |     4704 B |
+| ImmutableDictionary_remove |    10 |      2,651.3 ns |        62.73 ns |       184.96 ns |      2,622.8 ns |     1.5221 |         - |       - |     1200 B |
+|      **HashMapOkasaki_remove** |    **20** |      **1,612.3 ns** |        **34.07 ns** |        **99.91 ns** |      **1,600.6 ns** |     **1.8806** |         **-** |       **-** |     **1480 B** |
+|             ImTools_remove |    20 |      1,962.9 ns |        53.19 ns |       156.84 ns |      1,951.3 ns |     4.3297 |         - |       - |     3408 B |
+|           FSharpMap_remove |    20 |      2,668.9 ns |        67.70 ns |       199.61 ns |      2,653.4 ns |     2.9373 |         - |       - |     2312 B |
+|             FSharpX_remove |    20 |     10,798.2 ns |       260.62 ns |       768.46 ns |     10,829.5 ns |    15.7928 |         - |       - |    12432 B |
+| ImmutableDictionary_remove |    20 |      6,741.8 ns |       145.57 ns |       424.62 ns |      6,734.7 ns |     4.0970 |         - |       - |     3224 B |
+|      **HashMapOkasaki_remove** |    **30** |      **2,801.6 ns** |        **69.88 ns** |       **204.94 ns** |      **2,766.5 ns** |     **3.4065** |         **-** |       **-** |     **2680 B** |
+|             ImTools_remove |    30 |      3,232.6 ns |        64.14 ns |       172.30 ns |      3,228.4 ns |     7.1373 |         - |       - |     5616 B |
+|           FSharpMap_remove |    30 |      4,784.8 ns |       107.79 ns |       314.43 ns |      4,773.8 ns |     5.3329 |         - |       - |     4200 B |
+|             FSharpX_remove |    30 |     16,059.0 ns |       423.85 ns |     1,243.08 ns |     15,836.3 ns |    23.8953 |         - |       - |    18816 B |
+| ImmutableDictionary_remove |    30 |     11,087.6 ns |       256.33 ns |       751.77 ns |     11,102.2 ns |     6.8817 |         - |       - |     5416 B |
+|      **HashMapOkasaki_remove** |    **40** |      **3,987.1 ns** |       **115.01 ns** |       **337.31 ns** |      **3,945.2 ns** |     **5.2338** |         **-** |       **-** |     **4120 B** |
+|             ImTools_remove |    40 |      4,708.0 ns |       117.12 ns |       345.34 ns |      4,682.8 ns |    10.6125 |         - |       - |     8352 B |
+|           FSharpMap_remove |    40 |      6,779.4 ns |       135.56 ns |       357.11 ns |      6,803.1 ns |     7.4310 |         - |       - |     5848 B |
+|             FSharpX_remove |    40 |     21,606.4 ns |       525.00 ns |     1,547.98 ns |     21,352.1 ns |    32.1045 |         - |       - |    25264 B |
+| ImmutableDictionary_remove |    40 |     17,861.6 ns |       401.85 ns |     1,146.50 ns |     17,875.0 ns |    10.3760 |         - |       - |     8168 B |
+|      **HashMapOkasaki_remove** |    **50** |      **5,263.1 ns** |       **137.76 ns** |       **406.18 ns** |      **5,231.6 ns** |     **6.9122** |         **-** |       **-** |     **5440 B** |
+|             ImTools_remove |    50 |      6,122.9 ns |       148.08 ns |       434.30 ns |      6,097.8 ns |    13.9084 |         - |       - |    10944 B |
+|           FSharpMap_remove |    50 |      9,393.6 ns |       220.02 ns |       641.80 ns |      9,396.0 ns |    10.3760 |         - |       - |     8168 B |
+|             FSharpX_remove |    50 |     27,984.4 ns |       558.81 ns |     1,603.33 ns |     28,017.2 ns |    41.2292 |         - |       - |    32448 B |
+| ImmutableDictionary_remove |    50 |     21,252.2 ns |       532.58 ns |     1,570.33 ns |     21,291.1 ns |    13.7329 |         - |       - |    10808 B |
+|      **HashMapOkasaki_remove** |   **100** |     **10,789.0 ns** |       **271.02 ns** |       **799.12 ns** |     **10,820.9 ns** |    **16.2659** |         **-** |       **-** |    **12800 B** |
+|             ImTools_remove |   100 |     14,588.7 ns |       302.74 ns |       765.07 ns |     14,564.8 ns |    32.7606 |         - |       - |    25776 B |
+|           FSharpMap_remove |   100 |     22,308.4 ns |       525.09 ns |     1,548.24 ns |     22,426.1 ns |    24.0784 |         - |       - |    18952 B |
+|             FSharpX_remove |   100 |     61,639.6 ns |     1,429.12 ns |     4,213.79 ns |     62,009.3 ns |    87.6465 |         - |       - |    69032 B |
+| ImmutableDictionary_remove |   100 |     51,673.0 ns |     1,027.80 ns |     2,761.11 ns |     51,821.1 ns |    32.9590 |         - |       - |    25968 B |
+|      **HashMapOkasaki_remove** |   **200** |     **24,917.2 ns** |       **566.37 ns** |     **1,661.06 ns** |     **24,891.0 ns** |    **37.2620** |         **-** |       **-** |    **29320 B** |
+|             ImTools_remove |   200 |     33,787.1 ns |       864.23 ns |     2,548.21 ns |     33,572.3 ns |    75.1343 |         - |       - |    59136 B |
+|           FSharpMap_remove |   200 |     51,208.2 ns |     1,146.39 ns |     3,380.15 ns |     51,440.1 ns |    54.7485 |         - |       - |    43064 B |
+|             FSharpX_remove |   200 |    140,962.6 ns |     3,824.15 ns |    11,215.58 ns |    140,432.7 ns |   202.8809 |         - |       - |   159592 B |
+| ImmutableDictionary_remove |   200 |    116,931.6 ns |     2,326.43 ns |     6,249.79 ns |    117,072.2 ns |    76.9043 |         - |       - |    60544 B |
+|      **HashMapOkasaki_remove** |   **300** |     **40,879.5 ns** |       **851.82 ns** |     **2,498.26 ns** |     **40,998.3 ns** |    **60.1807** |         **-** |       **-** |    **47360 B** |
+|             ImTools_remove |   300 |     52,570.5 ns |     1,106.65 ns |     3,262.98 ns |     52,249.9 ns |   118.2861 |         - |       - |    93072 B |
+|           FSharpMap_remove |   300 |     81,438.7 ns |     1,844.29 ns |     5,408.99 ns |     81,134.3 ns |    84.9609 |         - |       - |    66888 B |
+|             FSharpX_remove |   300 |    229,033.3 ns |     4,570.05 ns |     9,126.89 ns |    231,038.5 ns |   333.7402 |         - |       - |   262696 B |
+| ImmutableDictionary_remove |   300 |    184,369.4 ns |     4,543.98 ns |    13,326.72 ns |    184,360.3 ns |   121.5820 |         - |       - |    95736 B |
+|      **HashMapOkasaki_remove** |   **400** |     **57,797.2 ns** |     **1,675.53 ns** |     **4,940.34 ns** |     **57,504.2 ns** |    **82.8857** |         **-** |       **-** |    **65240 B** |
+|             ImTools_remove |   400 |     77,645.6 ns |     1,751.92 ns |     5,165.58 ns |     77,552.0 ns |   169.1895 |         - |       - |   133152 B |
+|           FSharpMap_remove |   400 |    117,172.0 ns |     2,426.56 ns |     5,952.39 ns |    116,381.2 ns |   121.7041 |         - |       - |    95800 B |
+|             FSharpX_remove |   400 |    337,830.0 ns |     8,821.07 ns |    26,009.13 ns |    335,617.5 ns |   470.7031 |   11.2305 |       - |   375464 B |
+| ImmutableDictionary_remove |   400 |    263,300.6 ns |     6,586.09 ns |    19,211.93 ns |    260,299.8 ns |   175.2930 |         - |       - |   138152 B |
+|      **HashMapOkasaki_remove** |   **500** |     **74,064.0 ns** |     **1,780.78 ns** |     **5,250.68 ns** |     **73,319.8 ns** |   **105.4688** |         **-** |       **-** |    **82960 B** |
+|             ImTools_remove |   500 |     94,712.1 ns |     2,112.60 ns |     6,229.04 ns |     93,572.1 ns |   214.3555 |         - |       - |   168624 B |
+|           FSharpMap_remove |   500 |    142,806.5 ns |     2,891.03 ns |     8,478.89 ns |    142,557.8 ns |   153.3203 |         - |       - |   120584 B |
+|             FSharpX_remove |   500 |    441,151.7 ns |     8,771.23 ns |    23,563.35 ns |    437,617.2 ns |   511.7188 |   47.3633 |       - |   481136 B |
+| ImmutableDictionary_remove |   500 |    341,144.4 ns |     7,968.95 ns |    23,371.56 ns |    343,686.9 ns |   222.6563 |         - |       - |   175136 B |
+|      **HashMapOkasaki_remove** |  **1000** |    **157,463.4 ns** |     **3,838.35 ns** |    **11,317.46 ns** |    **158,939.7 ns** |   **240.9668** |         **-** |       **-** |   **189640 B** |
+|             ImTools_remove |  1000 |    224,943.5 ns |     4,497.03 ns |    11,527.61 ns |    224,501.2 ns |   475.0977 |         - |       - |   373824 B |
+|           FSharpMap_remove |  1000 |    333,070.9 ns |     7,475.44 ns |    22,041.51 ns |    333,730.5 ns |   336.4258 |         - |       - |   264664 B |
+|             FSharpX_remove |  1000 |  1,073,019.8 ns |    24,504.53 ns |    72,252.16 ns |  1,080,747.2 ns |   738.2813 |  117.1875 |       - |   975104 B |
+| ImmutableDictionary_remove |  1000 |    758,143.6 ns |    17,035.08 ns |    50,228.31 ns |    752,837.2 ns |   499.0234 |         - |       - |   392592 B |
+|      **HashMapOkasaki_remove** |  **2000** |    **342,572.9 ns** |     **8,029.25 ns** |    **23,674.44 ns** |    **343,638.7 ns** |   **530.7617** |         **-** |       **-** |   **417720 B** |
+|             ImTools_remove |  2000 |    499,703.1 ns |    12,522.98 ns |    36,727.72 ns |    502,576.4 ns |  1042.9688 |         - |       - |   820320 B |
+|           FSharpMap_remove |  2000 |    734,780.7 ns |    18,271.97 ns |    53,875.32 ns |    729,053.2 ns |   731.4453 |         - |       - |   576008 B |
+|             FSharpX_remove |  2000 |  2,072,166.3 ns |    45,299.08 ns |   133,565.36 ns |  2,083,169.3 ns |   996.0938 |  226.5625 |       - |  1993896 B |
+| ImmutableDictionary_remove |  2000 |  1,657,623.1 ns |    33,152.22 ns |    87,914.99 ns |  1,662,186.8 ns |  1105.4688 |         - |       - |   869560 B |
+|      **HashMapOkasaki_remove** |  **3000** |    **544,881.4 ns** |    **13,617.40 ns** |    **40,151.21 ns** |    **540,926.2 ns** |   **843.7500** |         **-** |       **-** |   **663720 B** |
+|             ImTools_remove |  3000 |    767,002.2 ns |    18,278.15 ns |    53,893.53 ns |    770,218.5 ns |  1637.6953 |         - |       - |  1288608 B |
+|           FSharpMap_remove |  3000 |  1,147,626.7 ns |    34,558.66 ns |   101,896.98 ns |  1,130,411.9 ns |  1138.6719 |         - |       - |   895560 B |
+|             FSharpX_remove |  3000 |  3,320,526.3 ns |    65,790.34 ns |   131,390.42 ns |  3,330,821.9 ns |  1261.7188 |  343.7500 |       - |  3079832 B |
+| ImmutableDictionary_remove |  3000 |  2,564,182.3 ns |    67,516.77 ns |   199,074.73 ns |  2,576,305.1 ns |  1742.1875 |         - |       - |  1371896 B |
+|      **HashMapOkasaki_remove** |  **4000** |    **726,312.1 ns** |    **17,004.26 ns** |    **49,332.44 ns** |    **723,528.8 ns** |  **1162.1094** |         **-** |       **-** |   **913960 B** |
+|             ImTools_remove |  4000 |  1,062,319.3 ns |    31,650.50 ns |    93,322.21 ns |  1,059,615.7 ns |  2269.5313 |         - |       - |  1785408 B |
+|           FSharpMap_remove |  4000 |  1,559,320.9 ns |    33,208.98 ns |    96,345.26 ns |  1,563,241.0 ns |  1582.0313 |         - |       - |  1244296 B |
+|             FSharpX_remove |  4000 |  4,403,697.9 ns |   115,617.61 ns |   340,901.12 ns |  4,494,223.0 ns |  1257.8125 |  398.4375 |       - |  4199144 B |
+| ImmutableDictionary_remove |  4000 |  3,549,344.2 ns |    70,898.24 ns |   189,241.76 ns |  3,542,473.0 ns |  2421.8750 |         - |       - |  1907552 B |
+|      **HashMapOkasaki_remove** |  **5000** |    **947,587.2 ns** |    **18,878.94 ns** |    **49,734.67 ns** |    **951,857.7 ns** |  **1501.9531** |         **-** |       **-** |  **1181320 B** |
+|             ImTools_remove |  5000 |  1,361,641.0 ns |    32,073.03 ns |    94,568.05 ns |  1,354,772.0 ns |  2898.4375 |         - |       - |  2280576 B |
+|           FSharpMap_remove |  5000 |  1,980,880.6 ns |    39,519.81 ns |   102,717.24 ns |  1,971,856.4 ns |  2017.5781 |         - |       - |  1587128 B |
+|             FSharpX_remove |  5000 |  5,686,571.0 ns |   112,740.36 ns |   330,647.95 ns |  5,706,254.7 ns |  1250.0000 |  406.2500 |       - |  5414712 B |
+| ImmutableDictionary_remove |  5000 |  4,609,067.4 ns |   118,426.78 ns |   349,184.03 ns |  4,593,959.0 ns |  3101.5625 |         - |       - |  2441248 B |
+|      **HashMapOkasaki_remove** | **10000** |  **1,930,260.7 ns** |    **39,908.22 ns** |    **88,433.85 ns** |  **1,919,399.2 ns** |  **3255.8594** |         **-** |       **-** |  **2560840 B** |
+|             ImTools_remove | 10000 |  2,899,285.8 ns |    63,254.91 ns |   186,508.52 ns |  2,900,003.3 ns |  6257.8125 |         - |       - |  4922016 B |
+|           FSharpMap_remove | 10000 |  4,472,929.4 ns |   122,719.12 ns |   359,913.93 ns |  4,462,400.8 ns |  4328.1250 |         - |       - |  3404152 B |
+|             FSharpX_remove | 10000 | 15,290,511.6 ns |   375,977.09 ns | 1,102,675.73 ns | 15,239,087.5 ns |  2281.2500 |  750.0000 |       - | 12356000 B |
+| ImmutableDictionary_remove | 10000 | 10,023,581.3 ns |   257,917.43 ns |   760,475.38 ns |  9,959,704.7 ns |  6734.3750 |         - |       - |  5302984 B |
+|      **HashMapOkasaki_remove** | **20000** |  **4,169,092.2 ns** |   **109,848.81 ns** |   **323,891.69 ns** |  **4,159,562.1 ns** |  **7015.6250** |         **-** |       **-** |  **5519400 B** |
+|             ImTools_remove | 20000 |  6,367,037.4 ns |   126,455.56 ns |   360,784.83 ns |  6,338,281.6 ns | 13429.6875 |         - |       - | 10564992 B |
+|           FSharpMap_remove | 20000 |  9,390,661.9 ns |   232,500.48 ns |   685,532.91 ns |  9,315,292.2 ns |  9234.3750 |         - |       - |  7266440 B |
+|             FSharpX_remove | 20000 | 38,337,743.9 ns |   787,303.23 ns | 2,321,381.34 ns | 38,433,990.6 ns |  4375.0000 | 1000.0000 | 62.5000 | 26176267 B |
+| ImmutableDictionary_remove | 20000 | 21,608,044.4 ns |   549,706.02 ns | 1,612,192.60 ns | 21,279,218.8 ns | 14531.2500 |         - |       - | 11446512 B |
+|      **HashMapOkasaki_remove** | **30000** |  **6,425,644.3 ns** |   **169,100.10 ns** |   **498,595.45 ns** |  **6,406,266.4 ns** | **10992.1875** |         **-** |       **-** |  **8645120 B** |
+|             ImTools_remove | 30000 |  9,811,156.5 ns |   223,727.80 ns |   652,624.51 ns |  9,771,439.8 ns | 21140.6250 |         - |       - | 16630752 B |
+|           FSharpMap_remove | 30000 | 14,682,625.4 ns |   291,117.27 ns |   708,619.68 ns | 14,572,770.3 ns | 14515.6250 |         - |       - | 11427000 B |
+|             FSharpX_remove | 30000 | 58,556,289.9 ns | 1,545,254.28 ns | 4,556,217.11 ns | 58,345,356.3 ns |  6625.0000 | 1125.0000 |       - | 39479048 B |
+| ImmutableDictionary_remove | 30000 | 34,216,943.1 ns | 1,099,091.83 ns | 3,206,102.45 ns | 34,103,750.0 ns | 22933.3333 |         - |       - | 18083288 B |
