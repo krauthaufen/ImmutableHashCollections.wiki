@@ -1,4 +1,4 @@
-Updates all existing entries in a random Map of size `N` to a new value.
+Updates all existing entries in a random Map of size `N` to a new value.  
 Note that the table contains the overall times for updating all keys, but the plot shows the average time per element.
 
 ![Chart](https://fshade.org/images/hashcollections/update.png)
