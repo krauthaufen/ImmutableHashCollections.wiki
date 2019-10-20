@@ -1,4 +1,4 @@
-creates an array of tuples from a random Map of size `N`.
+creates an array of tuples from a random Map of size `N`.  
 Note that the table contains the overall times for creating the array, but the plot shows the average time per element.
 
 
