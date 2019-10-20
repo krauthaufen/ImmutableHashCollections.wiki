@@ -3,8 +3,9 @@ Note that the table contains the overall times for looking up all keys, but the 
 
 ![Chart](https://fshade.org/images/hashcollections/lookup_work.png)
 
-### Improved version using Intrinsics and some other micro-optimizations
-![Chart2](https://fshade.org/images/hashcollections/lookup_work_opt2.png)
+### Improved version 
+Using Intrinsics and some other micro-optimizations.
+![Chart2](https://fshade.org/images/hashcollections/lookup_work_opt.png)
 
 
 ``` ini
