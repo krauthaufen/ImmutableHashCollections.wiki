@@ -1,4 +1,5 @@
-creates a Map of size `N` using an array of random tuples.
+creates a Map of size `N` using an array of random tuples.  
+Note that the table contains the overall times for creating the Map, but the plot shows the average time per element.
 
 ![Chart](https://fshade.org/images/hashcollections/ofArray.png)
 ``` ini
