@@ -3,6 +3,10 @@ Note that the table contains the overall times for looking up all keys, but the 
 
 ![Chart](https://fshade.org/images/hashcollections/lookup_work.png)
 
+### Improved version using Intrinsics and some other micro-optimizations
+![Chart2](https://fshade.org/images/hashcollections/lookup_work_opt2.png)
+
+
 ``` ini
 
 BenchmarkDotNet=v0.11.5, OS=Windows 10.0.17763.805 (1809/October2018Update/Redstone5)
