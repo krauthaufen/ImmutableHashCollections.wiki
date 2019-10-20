@@ -1,4 +1,4 @@
-removes all existing keys from a random Map of size `N`.
+removes all existing keys from a random Map of size `N`.  
 Note that the table contains the overall times for removing all keys, but the plot shows the average time per element.
 
 ![Chart](https://fshade.org/images/hashcollections/remove.png)
