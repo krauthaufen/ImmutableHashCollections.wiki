@@ -1,4 +1,4 @@
-Tries to find `N` random keys that are not contained in a random Map of size `N`.
+Tries to find `N` random keys that are not contained in a random Map of size `N`.  
 Note that the table contains the overall times for looking up all keys, but the plot shows the average lookup time per element.
 
 
