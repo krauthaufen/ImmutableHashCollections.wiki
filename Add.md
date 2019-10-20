@@ -1,4 +1,4 @@
-adds `N` non-existing random elements to a random Map of size `N` (so the final size is `2*N`).
+adds `N` non-existing random elements to a random Map of size `N` (so the final size is `2*N`).  
 Note that the table contains the overall times for adding all keys, but the plot shows the average time per element.
 
 ![Chart](https://fshade.org/images/hashcollections/add.png)
