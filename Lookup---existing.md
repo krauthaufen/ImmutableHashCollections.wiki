@@ -1,4 +1,4 @@
-Tries to find all existing keys in a random Map of size `N`.
+Tries to find all existing keys in a random Map of size `N`.  
 Note that the table contains the overall times for looking up all keys, but the plot shows the average lookup time per element.
 
 ![Chart](https://fshade.org/images/hashcollections/lookup_work.png)
